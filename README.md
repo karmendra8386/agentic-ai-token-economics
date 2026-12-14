@@ -3,12 +3,24 @@
 [![PyPI version](https://img.shields.io/pypi/v/tokenecon.svg)](https://pypi.org/project/tokenecon/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/tokenecon.svg)](https://pypi.org/project/tokenecon/)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23427025-blue)](https://doi.org/10.5281/zenodo.23427025)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![DevOps Dozen 2026 Finalist](https://devopsdozen.com/assets/badges/07-best-end-user-application-of-ai-in-software-delivery.png)](https://devopsdozen.com/finalists/07-best-end-user-application-of-ai-in-software-delivery.html)
 
 A dependency-free Python implementation of the token-economics cost model and
 tiered model routing design from the paper
 [*Token-Economics for Agentic AI: A Cost Model and Tiered Routing Reference*](https://zenodo.org/records/23195511)
 (K. Pandey, Oct 2026).
+
+**Who it's for:** teams running LLM agents who need to forecast per-task
+spend before deployment, route each request to the cheapest model tier that
+can handle it, and enforce a per-task budget — with a priced receipt for
+every run.
+
+**Proof, up front:** in the shipped demo (five sample tasks, deterministic
+MockModel, no API keys, illustrative default pricing), the tiered router
+totalled $0.029307 vs $0.047454 for serving everything on the large tier —
+61.76% of baseline, $0.005861 per solved task. See [Demo](#demo) and
+[`demo/`](demo/) for the full outputs.
 
 **The problem it solves:** a single model call has a predictable price; a looping
 agent does not. Every tool call, observation, retry, and retrieved document adds
